@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => RoleMiddleware::class,
         ]);
+        $middleware->redirectTo(
+            guests: '/login',
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

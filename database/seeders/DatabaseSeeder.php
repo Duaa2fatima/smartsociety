@@ -81,7 +81,7 @@ class DatabaseSeeder extends Seeder
             'phone' => '+1 (555) 234-5678',
             'flat_id' => $flatA402->id,
             'resident_type' => 'owner',
-            'avatar' => 'images/avatar-1.jpg',
+            'avatar' => 'images/avatars/admin.jpg',
             'emergency_contact' => '+1 (555) 999-1111',
             'is_active' => true,
         ]);
@@ -94,7 +94,7 @@ class DatabaseSeeder extends Seeder
             'phone' => '+1 (555) 345-6789',
             'flat_id' => $flatA402->id,
             'resident_type' => 'owner',
-            'avatar' => 'images/avatar-2.jpg',
+            'avatar' => 'images/avatars/resident-john.jpg',
             'emergency_contact' => '+1 (555) 987-6543 (Emily Anderson)',
             'is_active' => true,
         ]);
@@ -107,7 +107,7 @@ class DatabaseSeeder extends Seeder
             'phone' => '+1 (555) 456-7890',
             'flat_id' => $flatB201->id,
             'resident_type' => 'tenant',
-            'avatar' => 'images/avatar-3.jpg',
+            'avatar' => 'images/avatars/resident-sarah.jpg',
             'emergency_contact' => '+1 (555) 876-5432 (Robert Jenkins)',
             'is_active' => true,
         ]);
@@ -120,7 +120,7 @@ class DatabaseSeeder extends Seeder
             'phone' => '+1 (555) 567-8901',
             'flat_id' => $flatC104->id,
             'resident_type' => 'owner',
-            'avatar' => 'images/avatar-4.jpg',
+            'avatar' => 'images/avatars/resident-ali.jpg',
             'emergency_contact' => '+1 (555) 765-4321',
             'is_active' => true,
         ]);
@@ -142,7 +142,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password123'),
             'role' => 'staff',
             'phone' => '+1 (555) 789-0123',
-            'avatar' => 'images/avatar-6.jpg',
+            'avatar' => 'images/avatar-1.jpg',
             'emergency_contact' => '+1 (555) 911-0001',
             'is_active' => true,
         ]);

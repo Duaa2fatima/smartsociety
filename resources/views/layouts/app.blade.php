@@ -83,7 +83,7 @@
                     <!-- Brand Logo -->
                     <div class="logo-topbar">
                         <a href="{{ route('login') }}" class="logo-light d-flex align-items-center gap-2 text-decoration-none">
-                            <i class="ri-shield-keyhole-fill fs-24 text-primary"></i>
+                            <img src="{{ asset('images/logo.png') }}" alt="SmartSociety Logo" height="34" class="rounded-2 shadow-xs object-fit-contain">
                             <span class="fs-18 fw-bold text-dark heading-font">Smart<span class="text-primary">Society</span></span>
                         </a>
                     </div>
@@ -133,9 +133,7 @@
                     <li class="dropdown">
                         <a class="nav-link dropdown-toggle arrow-none nav-user" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
                             <span class="account-user-avatar">
-                                <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-center fw-bold" style="width: 32px; height: 32px; font-size: 14px;">
-                                    {{ substr(auth()->user()->name, 0, 2) }}
-                                </div>
+                                <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="rounded-circle border border-2 border-primary-subtle object-fit-cover shadow-xs" width="34" height="34" onerror="this.src='https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=3b82f6&color=ffffff&bold=true&size=128'">
                             </span>
                             <span class="d-lg-block d-none">
                                 <h5 class="my-0 fw-semibold fs-13">{{ auth()->user()->name }}</h5>
@@ -159,18 +157,21 @@
 
                             <div class="dropdown-divider"></div>
 
-                            <!-- Switch Demo Account Dropdown Option -->
+                            <!-- Switch Profile / Role Dropdown -->
                             <div class="dropdown-header noti-title">
-                                <small class="text-uppercase fw-bold text-muted">Quick Role Switch</small>
+                                <small class="text-uppercase fw-bold text-muted"><i class="ri-user-shared-line me-1"></i> Switch Profile</small>
                             </div>
-                            <a href="{{ route('quick.login', 'admin') }}" class="dropdown-item fs-12 text-danger">
-                                <i class="ri-shield-star-line me-1"></i> Switch to Admin
+                            <a href="{{ route('profile.switch', 'admin') }}" class="dropdown-item fs-12 text-danger {{ auth()->user()->isAdmin() ? 'fw-bold bg-danger-subtle rounded-2' : '' }}">
+                                <i class="ri-shield-star-line me-1"></i> Society Admin
                             </a>
-                            <a href="{{ route('quick.login', 'resident') }}" class="dropdown-item fs-12 text-primary">
-                                <i class="ri-home-4-line me-1"></i> Switch to Resident
+                            <a href="{{ route('profile.switch', 'resident') }}" class="dropdown-item fs-12 text-primary {{ auth()->user()->isResident() ? 'fw-bold bg-primary-subtle rounded-2' : '' }}">
+                                <i class="ri-home-4-line me-1"></i> Resident Portal
                             </a>
-                            <a href="{{ route('quick.login', 'security') }}" class="dropdown-item fs-12 text-warning">
-                                <i class="ri-shield-user-line me-1"></i> Switch to Security Guard
+                            <a href="{{ route('profile.switch', 'security') }}" class="dropdown-item fs-12 text-warning {{ auth()->user()->isSecurity() ? 'fw-bold bg-warning-subtle rounded-2' : '' }}">
+                                <i class="ri-shield-user-line me-1"></i> Security Guard
+                            </a>
+                            <a href="{{ route('profile.switch', 'staff') }}" class="dropdown-item fs-12 text-info {{ auth()->user()->isStaff() ? 'fw-bold bg-info-subtle rounded-2' : '' }}">
+                                <i class="ri-tools-line me-1"></i> Maintenance Staff
                             </a>
 
                             <div class="dropdown-divider"></div>
@@ -193,9 +194,12 @@
         <!-- Left Sidebar Start -->
         <div class="leftside-menu">
             <!-- Brand Logo -->
-            <a href="{{ route('login') }}" class="logo logo-light p-3 d-flex align-items-center gap-2 text-decoration-none">
-                <i class="ri-community-fill fs-24 text-primary"></i>
-                <span class="fs-18 fw-bold text-white heading-font">Smart<span class="text-primary">Society</span></span>
+            <a href="{{ route('login') }}" class="logo logo-light p-3 d-flex align-items-center gap-2 text-decoration-none border-bottom border-light border-opacity-10">
+                <img src="{{ asset('images/logo.png') }}" alt="SmartSociety" height="34" class="rounded-2 shadow-sm object-fit-contain bg-white p-0.5">
+                <!-- <div class="d-flex flex-column">
+                    <span class="fs-17 fw-bold text-white heading-font lh-sm">Smart<span class="text-info">Society</span></span>
+                    <span class="text-white-50 fs-10 text-uppercase tracking-wider">Residential OS</span>
+                </div> -->
             </a>
 
             <div class="h-100" id="leftside-menu-container" data-simplebar>
@@ -507,6 +511,7 @@
     <!-- Core Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/config.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
 
     @stack('scripts')
 </body>

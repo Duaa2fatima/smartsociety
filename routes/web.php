@@ -35,13 +35,16 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
-Route::get('/demo-login/{role}', [AuthController::class, 'quickLogin'])->name('quick.login');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+// Guest Authentication Routes
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+});
 
 // Authenticated User Profile & Common Directory
 Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
     Route::get('/profile', [AuthController::class, 'profile'])->name('profile');
     Route::post('/profile', [AuthController::class, 'updateProfile'])->name('profile.update');
     Route::post('/profile/vehicles', [AuthController::class, 'addVehicle'])->name('profile.vehicles.add');
@@ -52,6 +55,7 @@ Route::middleware('auth')->group(function () {
     // Society-Wide Emergency Siren Broadcast Trigger
     Route::post('/emergency/siren', [EmergencyManagementController::class, 'triggerSiren'])->name('emergency.siren.trigger');
     Route::get('/guidelines', [CommunityController::class, 'guidelines'])->name('society.guidelines');
+    Route::get('/switch-profile/{role}', [AuthController::class, 'switchProfile'])->name('profile.switch');
 });
 
 // Admin & Staff Portal Routes

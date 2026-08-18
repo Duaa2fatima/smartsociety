@@ -39,8 +39,19 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            $request->session()->regenerate();
             $user = Auth::user();
+
+            if (! $user->is_active) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors([
+                    'email' => 'Your account has been deactivated. Please contact the society administrator.',
+                ])->onlyInput('email');
+            }
+
+            $request->session()->regenerate();
 
             AuditLog::log('login', 'auth', $user->id, "User {$user->name} logged in.");
 
@@ -50,25 +61,6 @@ class AuthController extends Controller
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
         ])->onlyInput('email');
-    }
-
-    /**
-     * Instant 1-Click Demo Login
-     */
-    public function quickLogin(string $role): RedirectResponse
-    {
-        $user = User::where('role', $role)->first();
-
-        if (! $user) {
-            return redirect()->route('login')->with('error', "No demo account found for role: {$role}");
-        }
-
-        Auth::login($user);
-        request()->session()->regenerate();
-
-        AuditLog::log('quick_login', 'auth', $user->id, "Quick demo login as {$role} ({$user->name})");
-
-        return $this->redirectByRole($user)->with('success', "Logged in as {$user->name} ({$user->role})");
     }
 
     /**
@@ -87,6 +79,25 @@ class AuthController extends Controller
         }
 
         return redirect()->route('login')->with('info', 'You have been logged out.');
+    }
+
+    /**
+     * Switch profile / role for authenticated session
+     */
+    public function switchProfile(string $role): RedirectResponse
+    {
+        $targetUser = User::where('role', $role)->where('is_active', true)->first();
+
+        if (! $targetUser) {
+            return back()->with('error', "No active account found for role: {$role}");
+        }
+
+        Auth::login($targetUser);
+        request()->session()->regenerate();
+
+        AuditLog::log('switch_profile', 'auth', $targetUser->id, "Switched profile to {$role} ({$targetUser->name})");
+
+        return $this->redirectByRole($targetUser)->with('success', "Switched profile to {$targetUser->name} ({$targetUser->role})");
     }
 
     /**
@@ -111,12 +122,26 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:50'],
             'emergency_contact' => ['nullable', 'string', 'max:255'],
+            'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:5120'],
             'password' => ['nullable', 'string', 'min:6', 'confirmed'],
         ]);
 
         $user->name = $validated['name'];
         $user->phone = $validated['phone'];
         $user->emergency_contact = $validated['emergency_contact'];
+
+        if ($request->hasFile('avatar')) {
+            $avatarFile = $request->file('avatar');
+            $uploadPath = public_path('uploads/avatars');
+
+            if (! file_exists($uploadPath)) {
+                mkdir($uploadPath, 0755, true);
+            }
+
+            $fileName = 'avatar_'.$user->id.'_'.time().'.'.$avatarFile->getClientOriginalExtension();
+            $avatarFile->move($uploadPath, $fileName);
+            $user->avatar = 'uploads/avatars/'.$fileName;
+        }
 
         if (! empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
@@ -126,7 +151,7 @@ class AuthController extends Controller
 
         AuditLog::log('update_profile', 'residents', $user->id, "Profile updated by {$user->name}");
 
-        return back()->with('success', 'Profile details updated successfully.');
+        return back()->with('success', 'Profile details and picture updated successfully.');
     }
 
     /**

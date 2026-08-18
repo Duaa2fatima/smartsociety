@@ -60,9 +60,7 @@
                         <tr>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
-                                    <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px;">
-                                        {{ substr($res->name, 0, 2) }}
-                                    </div>
+                                    <img src="{{ $res->avatar_url }}" alt="{{ $res->name }}" class="rounded-circle border border-primary-subtle object-fit-cover shadow-xs" width="38" height="38" onerror="this.src='https://ui-avatars.com/api/?name={{ urlencode($res->name) }}&background=3b82f6&color=ffffff&bold=true&size=128'">
                                     <div>
                                         <div class="fw-bold text-dark">{{ $res->name }}</div>
                                         <small class="text-muted">{{ $res->email }}</small>

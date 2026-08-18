@@ -43,6 +43,15 @@ class User extends Authenticatable
     ];
 
     /**
+     * The accessors to append to the model's array form.
+     *
+     * @var list<string>
+     */
+    protected $appends = [
+        'avatar_url',
+    ];
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -54,6 +63,31 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * Get avatar URL with robust fallback to UI Avatars
+     */
+    public function getAvatarUrlAttribute(): string
+    {
+        if (! empty($this->avatar)) {
+            if (str_starts_with($this->avatar, 'http://') || str_starts_with($this->avatar, 'https://')) {
+                return $this->avatar;
+            }
+            if (file_exists(public_path($this->avatar))) {
+                return asset($this->avatar);
+            }
+        }
+
+        $bg = match ($this->role) {
+            'admin' => 'ef4444',
+            'security' => 'f59e0b',
+            'staff' => '06b6d4',
+            default => '3b82f6',
+        };
+        $name = urlencode($this->name ?: 'User');
+
+        return "https://ui-avatars.com/api/?name={$name}&background={$bg}&color=ffffff&bold=true&size=128";
     }
 
     /**

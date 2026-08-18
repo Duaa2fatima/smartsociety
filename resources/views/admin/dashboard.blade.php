@@ -7,9 +7,12 @@
 <div class="row mb-3">
     <div class="col-12">
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
-            <div>
-                <h4 class="page-title fw-bold heading-font mb-1">Executive Society Dashboard</h4>
-                <p class="text-muted fs-13 mb-0">Live residential occupancy, maintenance collections, gate security throughput, and helpdesk SLA monitoring.</p>
+            <div class="d-flex align-items-center gap-3">
+                <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="rounded-circle border border-2 border-danger-subtle shadow-sm object-fit-cover" width="48" height="48" onerror="this.src='https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=ef4444&color=ffffff&bold=true&size=128'">
+                <div>
+                    <h4 class="page-title fw-bold heading-font mb-0">Executive Society Dashboard</h4>
+                    <p class="text-muted fs-13 mb-0">Welcome, {{ auth()->user()->name }} &bull; Live residential occupancy & SLA monitoring</p>
+                </div>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <a href="{{ route('admin.billing') }}" class="btn btn-primary btn-sm">

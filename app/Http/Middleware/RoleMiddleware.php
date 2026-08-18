@@ -21,13 +21,20 @@ class RoleMiddleware
 
         $userRole = $request->user()->role;
 
-        if (! in_array($userRole, $roles, true)) {
-            // Redirect user to their own portal rather than showing a raw error
+        $allowedRoles = collect($roles)
+            ->flatMap(fn ($role) => explode(',', $role))
+            ->map(fn ($role) => trim($role))
+            ->filter()
+            ->values()
+            ->all();
+
+        if (! in_array($userRole, $allowedRoles, true)) {
+            // Redirect unauthorized user to their own portal with clear feedback
             return match ($userRole) {
-                'admin' => redirect()->route('admin.dashboard'),
-                'security' => redirect()->route('security.terminal'),
-                'staff' => redirect()->route('admin.helpdesk'),
-                default => redirect()->route('resident.dashboard'),
+                'admin' => redirect()->route('admin.dashboard')->with('error', 'Unauthorized access to the requested section.'),
+                'security' => redirect()->route('security.terminal')->with('error', 'Unauthorized access to the requested section.'),
+                'staff' => redirect()->route('admin.helpdesk')->with('error', 'Unauthorized access to the requested section.'),
+                default => redirect()->route('resident.dashboard')->with('error', 'Unauthorized access to the requested section.'),
             };
         }
 

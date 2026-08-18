@@ -23,8 +23,11 @@
         <!-- Resident Card -->
         <div class="card card-stat mb-3">
             <div class="card-body text-center p-4">
-                <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center fw-bold fs-24 mb-3" style="width: 72px; height: 72px;">
-                    {{ substr($user->name, 0, 2) }}
+                <div class="position-relative d-inline-block mb-3">
+                    <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" id="residentAvatarPreview" class="rounded-circle shadow-sm border border-3 border-primary-subtle object-fit-cover" style="width: 88px; height: 88px;" onerror="this.src='https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=3b82f6&color=ffffff&bold=true&size=128'">
+                    <label for="profileAvatarInput" class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle shadow-sm" style="cursor: pointer; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; transform: translate(10%, 10%);" title="Upload new photo">
+                        <i class="ri-camera-fill fs-14"></i>
+                    </label>
                 </div>
                 <h5 class="fw-bold mb-1 heading-font">{{ $user->name }}</h5>
                 <span class="badge badge-soft-primary px-3 py-1 rounded-pill text-uppercase fs-12 mb-3">
@@ -62,8 +65,17 @@
                 <h5 class="card-title mb-0 fw-bold fs-15"><i class="ri-edit-box-line me-1 text-primary"></i> Edit Profile Details</h5>
             </div>
             <div class="card-body p-3">
-                <form action="{{ route('profile.update') }}" method="POST">
+                <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
                     @csrf
+                    <div class="mb-3">
+                        <label class="form-label fs-13 fw-semibold"><i class="ri-image-line text-primary me-1"></i> Update Profile Picture</label>
+                        <input type="file" id="profileAvatarInput" name="avatar" class="form-control @error('avatar') is-invalid @enderror" accept="image/*" onchange="previewAvatar(this)">
+                        <small class="text-muted fs-11 d-block mt-1">Upload JPG, PNG, or WebP photo (Max 5MB)</small>
+                        @error('avatar')
+                            <div class="text-danger fs-12 mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <div class="mb-3">
                         <label class="form-label fs-13 fw-semibold">Full Name</label>
                         <input type="text" name="name" class="form-control" value="{{ old('name', $user->name) }}" required>
@@ -297,4 +309,21 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+    function previewAvatar(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('residentAvatarPreview');
+                if (preview) {
+                    preview.src = e.target.result;
+                }
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+@endpush
 @endsection

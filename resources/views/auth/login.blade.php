@@ -58,13 +58,13 @@
                         <!-- Left Visual Column -->
                         <div class="col-lg-6 bg-primary p-4 p-md-5 text-white d-flex flex-column justify-content-between position-relative" style="background: linear-gradient(145deg, #1e3a8a, #3b82f6) !important;">
                             <div>
-                                <div class="d-flex align-items-center gap-2 mb-4">
-                                    <div class="bg-white text-primary p-2 rounded-3">
-                                        <i class="ri-shield-keyhole-fill fs-24"></i>
+                                <div class="d-flex align-items-center gap-3 mb-4">
+                                    <img src="{{ asset('images/logo.png') }}" alt="SmartSociety Logo" height="52" class="rounded-3 shadow-md bg-white p-1">
+                                    <div>
+                                        <h3 class="fw-bold mb-0 text-white heading-font">Smart<span class="text-info">Society</span></h3>
+                                        <span class="badge bg-white bg-opacity-20 text-white px-2 py-0.5 rounded-pill fs-11">Enterprise Residential OS</span>
                                     </div>
-                                    <h3 class="fw-bold mb-0 text-white heading-font">SmartSociety</h3>
                                 </div>
-                                <span class="badge bg-white bg-opacity-20 text-white px-3 py-1.5 rounded-pill mb-3">Enterprise Residential OS</span>
                                 <h2 class="fw-bold text-white mb-3 heading-font">Smart Community Management & Gate Clearance</h2>
                                 <p class="text-white text-opacity-80 fs-14">
                                     Seamlessly connecting residents, society administrators, and gate security personnel with real-time pass validation, automated billing, and helpdesk SLA routing.
@@ -111,82 +111,94 @@
                                 </div>
                             @endif
 
-                            <!-- 1-Click Demo Account Quick Switcher -->
+                            <!-- Demo Account Quick Selector (Pre-fills credentials for secure Bcrypt login) -->
                             <div class="mb-4 p-3 bg-light rounded-3 border">
                                 <div class="d-flex align-items-center justify-content-between mb-2">
                                     <span class="fs-12 fw-bold text-uppercase text-secondary">
-                                        <i class="ri-flashlight-fill text-warning me-1"></i> Quick 1-Click Demo Login
+                                        <i class="ri-key-2-fill text-warning me-1"></i> Demo Accounts (Click to Fill)
                                     </span>
                                 </div>
                                 <div class="row g-2">
                                     <div class="col-6">
-                                        <a href="{{ route('quick.login', 'admin') }}" class="btn btn-outline-danger btn-sm w-100 demo-btn text-start p-2 rounded-2">
-                                            <div class="fw-bold fs-12"><i class="ri-shield-star-fill text-danger me-1"></i> Society Admin</div>
-                                            <small class="text-muted d-block" style="font-size: 11px;">President / Full Access</small>
-                                        </a>
+                                        <button type="button" onclick="setCredentials('admin@gmail.com', '12345pass')" class="btn btn-outline-danger btn-sm w-100 demo-btn text-start p-2 rounded-2 d-flex align-items-center gap-2">
+                                            <img src="{{ asset('images/avatars/admin.jpg') }}" alt="Admin" class="rounded-circle object-fit-cover border border-danger-subtle flex-shrink-0" width="34" height="34">
+                                            <div class="overflow-hidden">
+                                                <div class="fw-bold fs-12 text-truncate"><i class="ri-shield-star-fill text-danger me-0.5"></i> Admin</div>
+                                                <small class="text-muted d-block text-truncate" style="font-size: 10.5px;">admin@gmail.com</small>
+                                            </div>
+                                        </button>
                                     </div>
                                     <div class="col-6">
-                                        <a href="{{ route('quick.login', 'resident') }}" class="btn btn-outline-primary btn-sm w-100 demo-btn text-start p-2 rounded-2">
-                                            <div class="fw-bold fs-12"><i class="ri-home-4-fill text-primary me-1"></i> Resident Portal</div>
-                                            <small class="text-muted d-block" style="font-size: 11px;">Flat A-402 (Owner)</small>
-                                        </a>
+                                        <button type="button" onclick="setCredentials('john@gmail.com', '123456789')" class="btn btn-outline-primary btn-sm w-100 demo-btn text-start p-2 rounded-2 d-flex align-items-center gap-2">
+                                            <img src="{{ asset('images/avatars/resident-john.jpg') }}" alt="Resident" class="rounded-circle object-fit-cover border border-primary-subtle flex-shrink-0" width="34" height="34">
+                                            <div class="overflow-hidden">
+                                                <div class="fw-bold fs-12 text-truncate"><i class="ri-home-4-fill text-primary me-0.5"></i> Resident</div>
+                                                <small class="text-muted d-block text-truncate" style="font-size: 10.5px;">john@gmail.com</small>
+                                            </div>
+                                        </button>
                                     </div>
                                     <div class="col-6">
-                                        <a href="{{ route('quick.login', 'security') }}" class="btn btn-outline-warning btn-sm w-100 demo-btn text-start p-2 rounded-2">
-                                            <div class="fw-bold fs-12 text-dark"><i class="ri-shield-user-fill text-warning me-1"></i> Security Guard</div>
-                                            <small class="text-muted d-block" style="font-size: 11px;">Gate Terminal & Scanner</small>
-                                        </a>
+                                        <button type="button" onclick="setCredentials('guard@smartsociety.com', 'password123')" class="btn btn-outline-warning btn-sm w-100 demo-btn text-start p-2 rounded-2 d-flex align-items-center gap-2">
+                                            <img src="{{ asset('images/avatar-5.jpg') }}" alt="Security" class="rounded-circle object-fit-cover border border-warning-subtle flex-shrink-0" width="34" height="34">
+                                            <div class="overflow-hidden">
+                                                <div class="fw-bold fs-12 text-dark text-truncate"><i class="ri-shield-user-fill text-warning me-0.5"></i> Guard</div>
+                                                <small class="text-muted d-block text-truncate" style="font-size: 10.5px;">guard@smartsociety.com</small>
+                                            </div>
+                                        </button>
                                     </div>
                                     <div class="col-6">
-                                        <a href="{{ route('quick.login', 'staff') }}" class="btn btn-outline-info btn-sm w-100 demo-btn text-start p-2 rounded-2">
-                                            <div class="fw-bold fs-12"><i class="ri-tools-fill text-info me-1"></i> Maintenance Staff</div>
-                                            <small class="text-muted d-block" style="font-size: 11px;">Technician / Helpdesk</small>
-                                        </a>
+                                        <button type="button" onclick="setCredentials('technician@smartsociety.com', 'password123')" class="btn btn-outline-info btn-sm w-100 demo-btn text-start p-2 rounded-2 d-flex align-items-center gap-2">
+                                            <img src="{{ asset('images/avatar-1.jpg') }}" alt="Staff" class="rounded-circle object-fit-cover border border-info-subtle flex-shrink-0" width="34" height="34">
+                                            <div class="overflow-hidden">
+                                                <div class="fw-bold fs-12 text-truncate"><i class="ri-tools-fill text-info me-0.5"></i> Staff</div>
+                                                <small class="text-muted d-block text-truncate" style="font-size: 10.5px;">technician@smartsociety.com</small>
+                                            </div>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="position-relative text-center my-3">
                                 <hr class="border-secondary-subtle">
-                                <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted fs-12 text-uppercase fw-semibold">Or Log In With Password</span>
+                                <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted fs-12 text-uppercase fw-semibold">Sign In With Credentials</span>
                             </div>
 
                             <!-- Standard Login Form -->
-                            <form action="{{ route('login.submit') }}" method="POST"> 
-    @csrf 
-    <div class="mb-3"> 
-        <label class="form-label fs-13 fw-semibold">Email Address</label> 
-        <div class="input-group"> 
-            <span class="input-group-text bg-light border-end-0"><i class="ri-mail-line text-muted"></i></span> 
-            <input type="email" name="email" class="form-control border-start-0 ps-0 @error('email') is-invalid @enderror" placeholder="name@smartsociety.com" value="{{ old('email', 'admin@gmail.com') }}" required autofocus> 
-        </div> 
-        @error('email') 
-            <div class="text-danger fs-12 mt-1">{{ $message }}</div> 
-        @enderror 
-    </div> 
+                            <form action="{{ route('login.submit') }}" method="POST" id="loginForm"> 
+                                @csrf 
+                                <div class="mb-3"> 
+                                    <label class="form-label fs-13 fw-semibold">Email Address</label> 
+                                    <div class="input-group"> 
+                                        <span class="input-group-text bg-light border-end-0"><i class="ri-mail-line text-muted"></i></span> 
+                                        <input type="email" id="emailInput" name="email" class="form-control border-start-0 ps-0 @error('email') is-invalid @enderror" placeholder="name@smartsociety.com" value="{{ old('email', 'admin@gmail.com') }}" required autofocus> 
+                                    </div> 
+                                    @error('email') 
+                                        <div class="text-danger fs-12 mt-1">{{ $message }}</div> 
+                                    @enderror 
+                                </div> 
 
-    <div class="mb-3"> 
-        <label class="form-label fs-13 fw-semibold">Password</label> 
-        <div class="input-group"> 
-            <span class="input-group-text bg-light border-end-0"><i class="ri-lock-line text-muted"></i></span> 
-            <input type="password" name="password" class="form-control border-start-0 ps-0 @error('password') is-invalid @enderror" placeholder="••••••••" value="12345pass" required> 
-        </div> 
-        @error('password') 
-            <div class="text-danger fs-12 mt-1">{{ $message }}</div> 
-        @enderror 
-    </div> 
+                                <div class="mb-3"> 
+                                    <label class="form-label fs-13 fw-semibold">Password</label> 
+                                    <div class="input-group"> 
+                                        <span class="input-group-text bg-light border-end-0"><i class="ri-lock-line text-muted"></i></span> 
+                                        <input type="password" id="passwordInput" name="password" class="form-control border-start-0 ps-0 @error('password') is-invalid @enderror" placeholder="••••••••" value="12345pass" required> 
+                                    </div> 
+                                    @error('password') 
+                                        <div class="text-danger fs-12 mt-1">{{ $message }}</div> 
+                                    @enderror 
+                                </div> 
 
-    <div class="d-flex align-items-center justify-content-between mb-4"> 
-        <div class="form-check"> 
-            <input class="form-check-input" type="checkbox" name="remember" id="remember" checked> 
-            <label class="form-check-label fs-13 text-muted" for="remember">Remember me</label> 
-        </div> 
-    </div> 
+                                <div class="d-flex align-items-center justify-content-between mb-4"> 
+                                    <div class="form-check"> 
+                                        <input class="form-check-input" type="checkbox" name="remember" id="remember" checked> 
+                                        <label class="form-check-label fs-13 text-muted" for="remember">Remember me</label> 
+                                    </div> 
+                                </div> 
 
-    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold fs-14 rounded-3 shadow-sm"> 
-        <i class="ri-login-box-line me-1"></i> Sign In to Portal 
-    </button> 
-</form>
+                                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold fs-14 rounded-3 shadow-sm"> 
+                                    <i class="ri-login-box-line me-1"></i> Sign In to Portal 
+                                </button> 
+                            </form>
 
                         </div>
 
@@ -198,5 +210,16 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function setCredentials(email, password) {
+            const emailInput = document.getElementById('emailInput');
+            const passwordInput = document.getElementById('passwordInput');
+            if (emailInput && passwordInput) {
+                emailInput.value = email;
+                passwordInput.value = password;
+                emailInput.focus();
+            }
+        }
+    </script>
 </body>
 </html>
